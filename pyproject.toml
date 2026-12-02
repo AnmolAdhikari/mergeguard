@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pandas-mergeguard"
+dynamic = ["version"]
+description = "Catch bad pandas merges before they silently corrupt your data: row explosions, unmatched keys, NaN-to-NaN joins and near-miss keys."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Anmol Adhikari", email = "anmoladhikari03@gmail.com" }]
+keywords = ["pandas", "merge", "join", "data-quality", "validation", "data-engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = ["pandas>=2.0", "numpy>=1.23"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build", "twine", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/AnmolAdhikari/mergeguard"
+Issues = "https://github.com/AnmolAdhikari/mergeguard/issues"
+Changelog = "https://github.com/AnmolAdhikari/mergeguard/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/mergeguard/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mergeguard"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:You are merging on int and float columns:UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
