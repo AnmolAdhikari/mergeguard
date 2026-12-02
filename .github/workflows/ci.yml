@@ -12,10 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { python: "3.10", pandas: "pandas==2.0.*" }
-          - { python: "3.11", pandas: "pandas==2.2.*" }
-          - { python: "3.12", pandas: "pandas" }
-          - { python: "3.13", pandas: "pandas" }
+          # pandas 2.0 was built before numpy 2 and cannot import with it
+          - { python: "3.10", pandas: "pandas==2.0.*", numpy: "numpy<2" }
+          - { python: "3.11", pandas: "pandas==2.2.*", numpy: "numpy" }
+          - { python: "3.12", pandas: "pandas", numpy: "numpy" }
+          - { python: "3.13", pandas: "pandas", numpy: "numpy" }
     steps:
       # actions/checkout does not support SHA-256 repositories yet, so use git directly.
       - name: Checkout
@@ -26,6 +27,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install "${{ matrix.pandas }}" -e ".[dev]"
+      - run: pip install "${{ matrix.pandas }}" "${{ matrix.numpy }}" -e ".[dev]"
       - run: ruff check .
       - run: pytest
