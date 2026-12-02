@@ -17,7 +17,12 @@ jobs:
           - { python: "3.12", pandas: "pandas" }
           - { python: "3.13", pandas: "pandas" }
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet, so use git directly.
+      - name: Checkout
+        run: |
+          git clone --no-checkout --depth 1 "https://github.com/${{ github.repository }}" .
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
